@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Inventory & Expiry Alert System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✚</div>
+        <div><strong>MediTrack</strong><small>Inventory System</small></div>
+      </div>
+
+      <p class="nav-label">MAIN MENU</p>
+      <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav-link" data-page="registration">＋ Module 1 · Registration</button>
+      <button class="nav-link" data-page="inventory">▤ Module 2 · Inventory</button>
+      <button class="nav-link" data-page="expiry">◷ Module 3 · Expiry Monitoring</button>
+      <button class="nav-link" data-page="reports">▥ Reports</button>
+
+      <div class="sidebar-note">
+        <strong>Project</strong>
+        <p>Medicine Inventory and Expiry Alert System</p>
+        <small>Python Programming · CSA0809</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MEDICINE MANAGEMENT</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="today" id="today"></div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow light">INVENTORY OVERVIEW</p>
+            <h2>Welcome to MediTrack</h2>
+            <p>Manage medicine records, monitor stock and track expiry dates.</p>
+          </div>
+          <button class="primary-btn" data-go="registration">＋ Register medicine</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p>Total medicines</p><strong id="totalCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <p>Available stock</p><strong id="stockCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <p>Nearing expiry</p><strong id="nearCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <p>Expired</p><strong id="expiredCount">0</strong>
+          </article>
+        </div>
+
+        <div class="content-card">
+          <h3>Recent medicine records</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine</th><th>Medicine ID</th>
+                  <th>Quantity</th><th>Expiry date</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentRows"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="recentEmpty">No medicines registered yet.</p>
+        </div>
+      </section>
+
+      <!-- MODULE 1: REGISTRATION -->
+      <section class="page" id="registration">
+        <div class="module-intro">
+          <span class="module-number">MODULE 01</span>
+          <h2>Medicine Registration</h2>
+          <p>Register medicine details and store them in your inventory.</p>
+        </div>
+
+        <div class="content-card">
+          <h3 id="formHeading">Add medicine details</h3>
+          <form id="medicineForm">
+            <div class="form-grid">
+              <label>Medicine name
+                <input id="medicineName" required placeholder="e.g. Paracetamol">
+              </label>
+              <label>Medicine ID
+                <input id="medicineId" required placeholder="e.g. MED001">
+              </label>
+              <label>Batch number
+                <input id="batchNumber" required placeholder="e.g. BTH2026">
+              </label>
+              <label>Quantity
+                <input id="quantity" type="number" min="0" required>
+              </label>
+              <label>Manufacturing date
+                <input id="manufacturingDate" type="date" required>
+              </label>
+              <label>Expiry date
+                <input id="expiryDate" type="date" required>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="secondary-btn" id="clearBtn">Clear</button>
+              <button type="submit" class="primary-btn" id="submitBtn">Save medicine</button>
+            </div>
+            <p class="form-message" id="formMessage"></p>
+          </form>
+        </div>
+
+        <div class="output-card">
+          <strong>Module 1 Output</strong>
+          <p id="registrationOutput">Registered medicine details will appear here.</p>
+        </div>
+      </section>
+
+      <!-- MODULE 2: INVENTORY -->
+      <section class="page" id="inventory">
+        <div class="module-intro">
+          <span class="module-number">MODULE 02</span>
+          <h2>Inventory Management</h2>
+          <p>View quantities, update stock and identify low-stock medicines.</p>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" class="search-input"
+            placeholder="Search medicine, ID or batch...">
+          <span>Low stock: 10 units or fewer</span>
+        </div>
+
+        <div class="content-card">
+          <h3>Medicine inventory</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine</th><th>ID / Batch</th><th>Quantity</th>
+                  <th>Expiry date</th><th>Stock status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryRows"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="inventoryEmpty">No medicine records found.</p>
+        </div>
+
+        <div class="output-card">
+          <strong>Module 2 Output</strong>
+          <p id="inventoryOutput">Inventory output will appear here.</p>
+        </div>
+      </section>
+
+      <!-- MODULE 3: EXPIRY MONITORING -->
+      <section class="page" id="expiry">
+        <div class="module-intro">
+          <span class="module-number">MODULE 03</span>
+          <h2>Expiry Date Monitoring</h2>
+          <p>Identify medicines nearing expiry or already expired.</p>
+        </div>
+
+        <div class="content-card">
+          <h3>Expiry monitoring results</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine</th><th>Batch number</th><th>Expiry date</th>
+                  <th>Days remaining</th><th>Expiry status</th>
+                </tr>
+              </thead>
+              <tbody id="expiryRows"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="expiryEmpty">No expiry records available.</p>
+        </div>
+
+        <div class="output-card">
+          <strong>Module 3 Output</strong>
+          <p id="expiryOutput">Expiry monitoring output will appear here.</p>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page" id="reports">
+        <div class="module-intro">
+          <span class="module-number">PROJECT REPORT</span>
+          <h2>Inventory Reports</h2>
+          <p>Summary of medicine records, stock and expiry monitoring.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><p>Medicine records</p><strong id="reportTotal">0</strong></article>
+          <article class="stat-card"><p>Total units</p><strong id="reportUnits">0</strong></article>
+          <article class="stat-card"><p>Low-stock items</p><strong id="reportLow">0</strong></article>
+          <article class="stat-card"><p>Expiry alerts</p><strong id="reportAlerts">0</strong></article>
+        </div>
+
+        <div class="content-card">
+          <h3>Report details</h3>
+          <button class="secondary-btn" id="printBtn">Print report</button>
+          <div id="reportDetails" class="report-details">No data available yet.</div>
+        </div>
+      </section>
+
+      <footer>Medicine Inventory and Expiry Alert System</footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
